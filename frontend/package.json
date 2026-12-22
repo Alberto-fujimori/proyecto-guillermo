@@ -1,0 +1,11 @@
+{
+  "name": "biblioteca-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node -e \"console.log('Interfaz web disponible en http://localhost:8080')\" && http-server . -p 8080 -c-1 -a 127.0.0.1"
+  },
+  "dependencies": {
+    "http-server": "^14.1.1"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "biblioteca-prestamos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema de biblioteca de tres capas con Sails.js, Express.js y MariaDB",
+  "workspaces": [
+    "backend-sails",
+    "backend-express",
+    "frontend"
+  ],
+  "scripts": {
+    "start": "concurrently -k -n web,api,reports -c blue,green,yellow \"npm run dev -w frontend\" \"npm run dev -w backend-sails\" \"npm run dev -w backend-express\"",
+    "start:web": "npm run dev -w frontend",
+    "start:api": "npm run dev -w backend-sails",
+    "start:reports": "npm run dev -w backend-express",
+    "start:sails": "npm run dev -w backend-sails",
+    "start:express": "npm run dev -w backend-express",
+    "start:frontend": "npm run dev -w frontend",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "overrides": {
+    "body-parser": "^1.20.9",
+    "compression": "^1.8.2",
+    "qs": "^6.16.3",
+    "semver": "^7.8.6"
+  }
+}
